@@ -34,28 +34,38 @@ function RouteNameComponent() {
 -- eg `dateUtils.ts` could export `formatDate`, `formatDay`, `formatTime`
 - export functions inline
 
-
 #### Example
+```tsx
+export async function sleep(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms))
+  }
+```
 
 ## Components
 
-### Atoms
+#### Rules
+- Use const and arrow functions for anything that returns TSX or is exported
+- Can use functions for internally scoped methods that don't return TSX
+- Each file should only have one export
+-- Exception is atoms, which can export multiple components
+- Export should be done inline
+
+#### Examples
+```tsx
+export const = () => { return(<SomeContent />)}
+```
+
+#### Atoms
 **Individual ui components**
-- buttons
-- badge
-- fields
-- icons
-- shadcn/ui
 
-### Molecules
+- buttons, badge, fields, icons, shadcn/ui
+
+#### Molecules
 **Combinations of atoms to form another component**
-- search bar
-- dropdown menu
 
+- search bar, dropdown menu
 
-### Organisms
+#### Organisms
 **Sections that combine molecules and atoms**
-- Headers
-- List Tiles
-- Forms
-- Datatable
+
+- headers, tiles, forms, dateable
